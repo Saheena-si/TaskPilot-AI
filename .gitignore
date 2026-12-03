@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+taskpilot.db*
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
