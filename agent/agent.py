@@ -107,10 +107,24 @@ class TaskPilotAgent:
         self.registry = ToolRegistry(db)
 
         env_key = os.getenv("GEMINI_API_KEY", "").strip()
+        env_model = os.getenv("GEMINI_MODEL", "").strip()
+
+        # Read Streamlit Cloud secrets when environment variables are unavailable.
+        try:
+            import streamlit as st
+
+            if not env_key:
+                env_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+
+            if not env_model:
+                env_model = str(st.secrets.get("GEMINI_MODEL", "")).strip()
+
+        except Exception:
+            pass
+
         chosen_key = api_key.strip() if api_key is not None else env_key
         self._api_key = chosen_key if _is_valid_configured_key(chosen_key) else ""
 
-        env_model = os.getenv("GEMINI_MODEL", "").strip()
         self.model_name = (model_name or env_model or DEFAULT_GEMINI_MODEL).strip()
         self.force_demo = force_demo
         self._client = client
